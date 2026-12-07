@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmark-Driven Capability Analysis &amp; SFT Data Generation | Yuna Park</title>
+  <meta name="description" content="Industry experience in benchmark evaluation, agent training data generation and post-training validation.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Main navigation"><div class="nav-inner">
+  <a class="nav-brand" href="../index.html#about">Yuna Park</a>
+  <div class="nav-links"><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#publications">Publications</a></div>
+</div></nav>
+<main class="container project-page">
+  <p class="back-link"><a href="../index.html#projects">&larr; All projects</a></p>
+  <header class="project-page-header">
+    <p class="project-meta">Industry experience · Motif Technologies · 2026</p>
+    <h1>Benchmark-Driven Capability Analysis &amp; SFT Data Generation</h1>
+    <p class="page-lead">Connecting benchmark evaluation with training data generation and empirical validation for terminal-based agents.</p>
+    <div class="project-tags"><span>LLM Evaluation</span><span>Agent Harnesses</span><span>Docker</span><span>Synthetic Data</span><span>SFT</span></div>
+  </header>
+  <section><h2>Overview</h2><p>The goal was to identify model capability gaps through benchmark evaluation and develop training data intended to improve performance on target tasks.</p>
+    <figure class="pipeline-figure"><div class="pipeline-grid">
+      <div><span>01</span><strong>Evaluation</strong><small>Benchmark execution &amp; capability analysis</small></div>
+      <div><span>02</span><strong>Data Generation</strong><small>Tasks, environments &amp; trajectories</small></div>
+      <div><span>03</span><strong>Compatibility</strong><small>Agent harness &amp; chat template alignment</small></div>
+      <div><span>04</span><strong>Validation</strong><small>SFT &amp; downstream evaluation</small></div>
+    </div><figcaption>Conceptual overview of the work, not an internal system diagram.</figcaption></figure>
+  </section>
+  <section><h2>My Contributions</h2>
+    <div class="contribution-block"><h3>Evaluation Pipeline Engineering</h3><p>Integrated official benchmark implementations into a shared evaluation framework and implemented standardized execution pipelines. Performed LLM-assisted analysis of successful and unsuccessful solutions to identify capability gaps.</p></div>
+    <div class="contribution-block"><h3>Task &amp; Trajectory Generation</h3><p>Used repeated benchmark runs to estimate empirical task difficulty and inform task generation. Generated instructions and Docker-based environments, and regenerated solution trajectories for existing public datasets.</p></div>
+    <div class="contribution-block"><h3>Experimental Comparison</h3><p>Compared candidate teacher models and reasoning-effort settings, examining differences in trajectory length to inform data generation.</p></div>
+    <div class="contribution-block"><h3>Training–Inference Compatibility</h3><p>Compared agent harnesses and resolved chat-template compatibility issues to align training data formatting with inference-time execution.</p></div>
+    <div class="contribution-block"><h3>SFT Validation</h3><p>Compared SFT experiments across base-model sizes, training epochs and teacher reasoning-effort settings. Observed improvements in target benchmark scores when assessing generated data.</p></div>
+  </section>
+  <section><h2>Scope</h2><p>This page summarizes personal contributions at a high level. Proprietary implementations, internal model selections, experiment settings, data and numerical performance results are omitted.</p></section>
+  <footer>© 2026 Yuna Park</footer>
+</main>
+</body>
+</html>
