@@ -498,3 +498,35 @@ footer {
   }
 
 }
+
+/* ================= PORTFOLIO NAVIGATION ================= */
+html { scroll-behavior: smooth; }
+.site-nav { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
+.nav-inner { width: min(900px, calc(100% - 48px)); margin: auto; min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.nav-brand { color: var(--text); font-weight: 650; white-space: nowrap; }
+.nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+.nav-links a { color: var(--subtext); font-size: 14px; font-weight: 500; }
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--accent-dark); }
+main [id] { scroll-margin-top: 90px; }
+.container { padding-top: 56px; }
+.research-interests { color: var(--accent-dark); }
+.project { display: flex; gap: 24px; align-items: flex-start; padding: 0 0 25px; margin: 0 0 25px; border-bottom: 1px solid var(--line); }
+.project:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.project-visual { flex: 0 0 230px; width: 230px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: #fff; }
+.project-visual img { display: block; width: 100%; height: auto; }
+.project-content { flex: 1; min-width: 0; }
+.project-content h3 { font-size: 17px; line-height: 1.45; font-weight: 650; margin: 4px 0 8px; }
+.project-content p { margin: 5px 0 10px; color: var(--subtext); font-size: 15px; }
+.project-content .project-meta { font-size: 12px; color: var(--accent-dark); font-weight: 600; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.project-tags span { background: var(--accent-light); color: #326b90; border-radius: 4px; padding: 2px 8px; font-size: 12px; }
+@media (max-width: 650px) {
+  .nav-inner { width: calc(100% - 36px); flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; padding: 10px 0; }
+  .nav-links { gap: 5px 14px; }
+  .nav-links a { font-size: 13px; }
+  main [id] { scroll-margin-top: 120px; }
+  .container { padding-top: 36px; }
+  .project { flex-direction: column; gap: 12px; }
+  .project-visual { flex: auto; width: min(100%, 320px); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
