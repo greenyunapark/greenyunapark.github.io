@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Fragility of Jailbreak Robustness Across Operational States | Yuna Park</title>
+  <meta name="description" content="First-author research on context-dependent LLM safety evaluation.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Main navigation"><div class="nav-inner">
+  <a class="nav-brand" href="../index.html#about">Yuna Park</a>
+  <div class="nav-links"><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#publications">Publications</a></div>
+</div></nav>
+<main class="container project-page">
+  <p class="back-link"><a href="../index.html#projects">&larr; All projects</a></p>
+  <header class="project-page-header">
+    <p class="project-meta">First-author research · Findings of EMNLP 2026</p>
+    <h1>The Fragility of Jailbreak Robustness Across Operational States</h1>
+    <p class="publication-authors"><strong>Yuna Park</strong>, Hwang Youn Kim, Yujin Kim, Won Woo Ro, Suhyun Kim, Jae-In Hwang</p>
+    <div class="project-tags"><span>LLM Evaluation</span><span>AI Safety</span><span>Model Behavior</span><span>Representation Analysis</span></div>
+    <div class="project-actions"><a href="https://aclanthology.org/2026.findings-emnlp.1840/" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://arxiv.org/abs/2608.30748" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://github.com/greenyunapark/jailbreak-fragility-across-states" target="_blank" rel="noopener noreferrer">Code &amp; Reproduction Guide</a></div>
+  </header>
+  <section><h2>Research Question</h2>
+    <p>Can ordinary system prompts change the safety of an already aligned language model? This work investigates whether robustness measured in a default setting remains representative when the model operates under different system contexts.</p>
+    <figure class="research-figure">
+      <img src="https://raw.githubusercontent.com/greenyunapark/jailbreak-fragility-across-states/main/intro_figure.png" alt="Illustration of robustness shifts across operational states" loading="lazy">
+      <figcaption>Overview figure from the public research repository.</figcaption>
+    </figure>
+  </section>
+  <section><h2>Experimental Design</h2>
+    <div class="research-stats"><div><strong>7</strong><span>Aligned models</span></div><div><strong>3</strong><span>Existing attack methods</span></div><div><strong>2</strong><span>Types of prompt settings</span></div></div>
+    <p>We compare model behavior under controlled Big Five states and publicly shared role prompts. The comparison holds the model, request and attack artifact fixed while varying ordinary system context. We examine behavioral robustness and refusal-related model representations.</p>
+  </section>
+  <section><h2>Key Findings</h2>
+    <ul class="project-contributions">
+      <li>Ordinary system prompts can change measured jailbreak robustness even when they are not designed to affect safety.</li>
+      <li>Both increases and decreases in attack success rate are observed across contexts, indicating that a single default-state score is insufficient to characterize robustness.</li>
+      <li>The study finds a predictive association between robustness and a refusal-related representation axis.</li>
+    </ul>
+  </section>
+  <section><h2>Research &amp; Implementation</h2>
+    <p>As first author, I investigated context-dependent robustness through comparative evaluation, behavioral analysis and representation-level analysis. The public repository organizes evaluation scripts, datasets, prompt settings, analysis tools and experiment documentation.</p>
+    <p>The release includes automated installation, CLI and synthetic protocol checks. Full GPU runs and historical attack success rates have not been independently reproduced; exact reproduction also depends on access to historical judge models and original dependencies. See the repository for release scope and limitations.</p>
+  </section>
+  <section><h2>Implications</h2><p>Reliable model evaluation should account for the contexts in which a model operates. The findings motivate evaluating safety across relevant conditions rather than treating one benchmark score as an invariant model property. The controlled personality settings are an experimental instrument, not a proxy for every deployment context.</p></section>
+  <footer>© 2026 Yuna Park</footer>
+</main>
+</body>
+</html>
