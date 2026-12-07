@@ -530,3 +530,8 @@ main [id] { scroll-margin-top: 90px; }
   .project-visual { flex: auto; width: min(100%, 320px); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Project contributions */
+.project-contributions { margin: 10px 0 14px; padding-left: 19px; color: var(--subtext); font-size: 15px; line-height: 1.65; }
+.project-contributions li { margin-bottom: 6px; }
+.project-contributions li::marker { color: var(--accent-dark); }
