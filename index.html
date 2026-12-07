@@ -225,7 +225,7 @@
   <section id="projects">
     <h2>Projects</h2>
     <article class="project">
-      <a class="project-visual" href="https://github.com/greenyunapark/jailbreak-fragility-across-states" target="_blank" rel="noopener noreferrer">
+      <a class="project-visual" href="projects/llm-safety-evaluation.html">
         <img src="https://raw.githubusercontent.com/greenyunapark/jailbreak-fragility-across-states/main/intro_figure.png" alt="Overview of the state-dependent LLM robustness study" loading="lazy">
       </a>
       <div class="project-content">
@@ -233,22 +233,24 @@
         <h3>The Fragility of Jailbreak Robustness Across Operational States</h3>
         <p>Evaluating how ordinary system prompts change LLM safety across operational contexts. The study compares seven aligned models and three existing attack methods, and examines the relationship between behavioral robustness and model representations.</p>
         <div class="project-tags"><span>LLM Evaluation</span><span>AI Safety</span><span>Model Behavior</span></div>
-        <p class="publication-links"><a href="https://aclanthology.org/2026.findings-emnlp.1840/" target="_blank" rel="noopener noreferrer">Paper</a><span>·</span><a href="https://github.com/greenyunapark/jailbreak-fragility-across-states" target="_blank" rel="noopener noreferrer">Code &amp; Reproduction Guide</a></p>
+        <p class="publication-links"><a href="projects/llm-safety-evaluation.html">Project Details</a><span>·</span><a href="https://aclanthology.org/2026.findings-emnlp.1840/" target="_blank" rel="noopener noreferrer">Paper</a><span>·</span><a href="https://github.com/greenyunapark/jailbreak-fragility-across-states" target="_blank" rel="noopener noreferrer">Code</a></p>
       </div>
     </article>
-    <article class="project project-text">
+    <article class="project">
+      <a class="project-visual pipeline-thumbnail" href="projects/benchmark-driven-sft.html" aria-label="Read benchmark-driven SFT project details">
+        <div class="mini-pipeline">
+          <div>Benchmark Evaluation</div><span aria-hidden="true">↓</span>
+          <div>Task &amp; Trajectory Generation</div><span aria-hidden="true">↓</span>
+          <div>Harness Compatibility</div><span aria-hidden="true">↓</span>
+          <div>SFT &amp; Validation</div>
+        </div>
+      </a>
       <div class="project-content">
         <p class="project-meta">Industry experience · Motif Technologies · 2026</p>
         <h3>Benchmark-Driven Capability Analysis &amp; SFT Data Generation</h3>
-        <p>Worked on benchmark-driven model improvement, connecting LLM capability evaluation with the generation and empirical validation of training data for supervised fine-tuning (SFT).</p>
-        <ul class="project-contributions">
-          <li>Implemented benchmark execution pipelines by integrating official evaluation code into a shared evaluation framework, and performed LLM-assisted analysis of successful and unsuccessful solutions.</li>
-          <li>Used repeated benchmark runs to estimate empirical task difficulty and inform synthetic task generation. Generated task instructions and Docker-based environments, and regenerated trajectories for public datasets.</li>
-          <li>Compared candidate teacher models and reasoning-effort settings, analyzing differences in solution trajectory length to inform data generation.</li>
-          <li>Evaluated multiple agent harnesses and resolved chat-template compatibility issues to align training data formatting with inference-time execution.</li>
-          <li>Validated generated data through controlled SFT experiments across base-model sizes, training epochs, and teacher reasoning-effort settings, observing improvements in target benchmark scores.</li>
-        </ul>
+        <p>Implemented evaluation pipelines, generated terminal-agent tasks and trajectories, and resolved training–inference formatting issues. Assessed generated data through SFT experiments and observed improvements in target benchmark scores.</p>
         <div class="project-tags"><span>LLM Evaluation</span><span>Agent Harnesses</span><span>Docker</span><span>Synthetic Data</span><span>SFT</span></div>
+        <p class="publication-links"><a href="projects/benchmark-driven-sft.html">Project Details</a></p>
       </div>
     </article>
     <article class="project project-text">
