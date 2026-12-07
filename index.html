@@ -242,11 +242,11 @@
         <h3>Benchmark-Driven Capability Analysis &amp; SFT Data Generation</h3>
         <p>Worked on benchmark-driven model improvement, connecting LLM capability evaluation with the generation and empirical validation of training data for supervised fine-tuning (SFT).</p>
         <ul class="project-contributions">
-          <li>Implemented standardized benchmark execution pipelines by integrating official evaluation code into a shared evaluation framework.</li>
-          <li>Analyzed successful and unsuccessful model solutions using LLM-assisted capability analysis to identify strengths and gaps across terminal and chat tasks.</li>
-          <li>Generated terminal tasks with instructions and Docker-based execution environments, and regenerated solution trajectories for existing public datasets.</li>
-          <li>Selected teacher models through comparative experiments, evaluated different agent harnesses, and investigated harness-dependent chat template differences.</li>
-          <li>Assessed the utility of a subset of generated data through base-model SFT experiments and downstream benchmark evaluation.</li>
+          <li>Implemented benchmark execution pipelines by integrating official evaluation code into a shared evaluation framework, and performed LLM-assisted analysis of successful and unsuccessful solutions.</li>
+          <li>Used repeated benchmark runs to estimate empirical task difficulty and inform synthetic task generation. Generated task instructions and Docker-based environments, and regenerated trajectories for public datasets.</li>
+          <li>Compared candidate teacher models and reasoning-effort settings, analyzing differences in solution trajectory length to inform data generation.</li>
+          <li>Evaluated multiple agent harnesses and resolved chat-template compatibility issues to align training data formatting with inference-time execution.</li>
+          <li>Validated generated data through controlled SFT experiments across base-model sizes, training epochs, and teacher reasoning-effort settings, observing improvements in target benchmark scores.</li>
         </ul>
         <div class="project-tags"><span>LLM Evaluation</span><span>Agent Harnesses</span><span>Docker</span><span>Synthetic Data</span><span>SFT</span></div>
       </div>
