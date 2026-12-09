@@ -8,6 +8,7 @@ category: training-fundamentals
 category_label: Training Fundamentals
 tags: [LLM, training, batch-size, data-parallelism, gradient-accumulation, token-budget, warmup]
 date: 2026-12-09
+published_at: "2026-12-09T15:54:19+09:00"
 status: Note
 permalink: /blog/articles/training-fundamentals-01/
 ---
