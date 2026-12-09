@@ -1,0 +1,21 @@
+---
+title: Yuna's Tech Notes
+---
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ page.title }}</title><meta name="description" content="Notes on language models, evaluation and research engineering."><link rel="stylesheet" href="{{ '/blog/blog.css' | relative_url }}"></head>
+<body>
+<header class="top"><a class="brand" href="{{ '/blog/' | relative_url }}"><span class="brand-dot"></span> yuna.dev <small>TECH NOTES</small></a><nav><a href="{{ '/' | relative_url }}">Portfolio</a><a href="https://github.com/greenyunapark">GitHub</a><button id="theme" aria-label="색상 테마 변경" type="button">◐</button></nav></header>
+<div class="shell"><aside class="sidebar"><p class="eyebrow">EXPLORE</p><button class="filter active" data-category="all">All articles <span id="total"></span></button>
+<p class="group">Foundations</p><button class="filter" data-category="statistics">Statistics</button><button class="filter" data-category="machine-learning">Machine Learning</button><button class="filter" data-category="deep-learning">Deep Learning</button>
+<p class="group">Large Language Models</p><button class="filter" data-category="architecture">Architecture</button><button class="filter" data-category="pre-training">Pre-training</button><button class="filter" data-category="post-training">Post-training</button><button class="filter" data-category="inference">Inference &amp; Serving</button>
+<p class="group">AI Research</p><button class="filter" data-category="agents">Agentic AI</button><button class="filter" data-category="evaluation">Evaluation</button><button class="filter" data-category="safety">AI Safety</button><button class="filter" data-category="papers">Paper Reviews</button>
+<p class="group">Engineering</p><button class="filter" data-category="engineering">Engineering &amp; Tools</button><button class="filter" data-category="open-source">Open Source</button></aside>
+<main class="main"><section class="hero"><div class="eyebrow">A PERSONAL KNOWLEDGE BASE</div><h1>Exploring AI,<br>from theory to practice<span>.</span></h1><p>LLM의 원리부터 학습, 추론, 평가까지. 논문과 구현을 통해 이해한 내용을 기록합니다.</p><div class="hero-tags"><span>Language Models</span><span>Research Engineering</span><span>AI Safety</span></div></section>
+<section class="catalog"><div class="toolbar"><div><p class="eyebrow">KNOWLEDGE LIBRARY</p><h2 id="heading">All articles</h2></div><label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Search articles..." aria-label="아티클 검색"></label></div><p class="result-count" id="count" aria-live="polite"></p><div class="cards" id="cards">
+{% assign notes = site.pages | where_exp: "p", "p.blog_post == true" | sort: "date" | reverse %}
+{% for note in notes %}
+<a class="article-card" href="{{ note.url | relative_url }}" data-category="{{ note.category | escape }}" data-title="{{ note.title | escape }}" data-search="{{ note.description | escape }} {{ note.tags | join: ' ' | escape }}"><div class="card-top"><span class="category">{{ note.category_label | escape }}</span><span class="state">{{ note.status | default: 'Note' | escape }}</span></div><h3>{{ note.title | escape }}</h3><p>{{ note.description | escape }}</p><div class="card-bottom"><span>{{ note.date | date: "%Y.%m.%d" }}</span><span>Read note ↗</span></div></a>
+{% endfor %}
+</div><p id="empty" class="empty" hidden>아직 이 카테고리에 글이 없거나 검색 결과가 없어요.</p></section>
+<footer>Yuna Park · Research &amp; engineering notes <a href="{{ '/' | relative_url }}">Portfolio ↗</a></footer></main></div>
+<script src="{{ '/blog/blog.js' | relative_url }}"></script></body></html>
