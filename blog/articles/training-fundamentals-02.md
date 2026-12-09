@@ -8,6 +8,7 @@ category: training-fundamentals
 category_label: Training Fundamentals
 tags: [LLM, training, GPU, memory, sequence-length, attention, BF16, bandwidth]
 date: 2026-12-09
+published_at: "2026-12-09T23:33:47+09:00"
 status: Note
 permalink: /blog/articles/training-fundamentals-02/
 ---
