@@ -613,7 +613,7 @@ LLM 학습에서 GPU 메모리는 단순히 모델 가중치를 저장하는 공
 
 그렇다면 GPU 메모리상 Micro Batch Size를 1이나 2로 설정할 수밖에 없더라도, 최적화에 적합한 Global Batch Size가 훨씬 크다면 어떻게 해야 할까?
 
-다음 글에서는 Gradient Accumulation을 통해 이러한 문제를 해결하는 원리와 실제 PyTorch 구현, 그리고 LLM 학습에서 중요한 loss normalization 문제를 살펴볼 예정이다.
+다음 글에서는 [Floating Point Formats & Mixed Precision](/blog/articles/training-fundamentals-03/)을 통해 BF16과 FP16의 숫자 표현 원리, 학습 안정성 및 Mixed Precision을 먼저 살펴본다. 이후 4편 Gradient Accumulation에서는 작은 Micro Batch로 목표 Global Batch Size를 구현하는 원리와 Loss Normalization을 다룬다.
 
 ## References
 
