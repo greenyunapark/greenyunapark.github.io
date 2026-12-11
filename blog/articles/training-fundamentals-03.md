@@ -8,6 +8,7 @@ category: training-fundamentals
 category_label: Training Fundamentals
 tags: [LLM, training, floating-point, BF16, FP16, FP8, mixed-precision, loss-scaling, AMP]
 date: 2026-12-11
+published_at: "2026-12-11T18:02:46+09:00"
 status: Note
 permalink: /blog/articles/training-fundamentals-03/
 ---
