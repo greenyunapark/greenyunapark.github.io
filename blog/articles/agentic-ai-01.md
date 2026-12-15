@@ -8,6 +8,7 @@ category: agents
 category_label: Agentic AI
 tags: [LLM, agents, tool-use, function-calling, MCP, JSON-schema, harness, evaluation]
 date: 2026-12-15
+published_at: "2026-12-15T23:28:51+09:00"
 status: Note
 permalink: /blog/articles/agentic-ai-01/
 ---
