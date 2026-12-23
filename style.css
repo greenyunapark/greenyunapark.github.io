@@ -263,11 +263,11 @@ h2::before {
 
   padding: 5px 10px;
 
-  border: 1px solid #c9e2f1;
+  border: 1px solid #b9dff5;
   border-radius: 999px;
-  background: var(--accent-light);
+  background: #eaf5fb;
 
-  color: var(--accent-dark);
+  color: #438bb9;
   font-size: 12px;
   font-weight: 650;
   font-style: normal;
