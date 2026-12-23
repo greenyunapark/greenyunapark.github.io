@@ -98,9 +98,13 @@ h1 {
   font-size: 15px;
 }
 
-.links span,
-.publication-links span {
+.links span {
   margin: 0 5px;
+  color: #b3b3b3;
+}
+
+.publication-links span {
+  margin: 0;
   color: #b3b3b3;
 }
 
@@ -244,28 +248,45 @@ h2::before {
   color: var(--text);
 }
 
+.publication-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  margin-top: 9px !important;
+}
+
 .publication-venue {
   display: inline-flex;
   align-items: center;
 
-  margin-top: 10px !important;
-  padding: 6px 12px;
+  padding: 5px 10px;
 
-  border: 1px solid #d8d2c7;
+  border: 1px solid #c9e2f1;
   border-radius: 999px;
-  background: #f7f4ec;
+  background: var(--accent-light);
 
-  color: #5f584d;
+  color: var(--accent-dark);
   font-size: 12px;
   font-weight: 650;
   font-style: normal;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1;
 }
 
+.publication-separator {
+  color: #b3b3b3;
+  font-size: 13px;
+}
+
 .publication-links {
-  margin-top: 6px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 0 !important;
 
   font-size: 14px;
   font-weight: 500;
@@ -630,9 +651,14 @@ main [id] { scroll-margin-top: 90px; }
 
 /* Publication venue badge on mobile */
 @media (max-width: 650px) {
-  .publication-venue {
-    padding: 5px 10px;
-    font-size: 11px;
-    letter-spacing: 0.1em;
+  .publication-meta {
+    gap: 6px;
   }
+
+  .publication-venue {
+    padding: 4px 9px;
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+  }
+}
 }
