@@ -662,3 +662,37 @@ main [id] { scroll-margin-top: 90px; }
   }
 }
 }
+
+/* Research case studies */
+.case-study section {
+  display: grid;
+  grid-template-columns: 135px minmax(0, 1fr);
+  gap: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  margin: 0 0 26px;
+}
+.case-study section h2 {
+  font-size: 18px;
+  color: #25658c;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.case-study h2::before { display: none; }
+.case-copy > p, .case-copy .project-contributions {
+  margin: 0;
+  font-size: 16px;
+  color: #434e58;
+}
+.case-copy li + li { margin-top: 12px; }
+.case-copy strong { color: var(--text); }
+.case-copy figure { margin: 22px 0 0; }
+.case-study .pipeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 680px) {
+  .case-study section { grid-template-columns: 1fr; gap: 10px; padding-top: 18px; margin-bottom: 20px; }
+  .case-study .project-page-header { margin-bottom: 28px; }
+}
+@media (max-width: 410px) {
+  .case-study .pipeline-grid { grid-template-columns: 1fr; }
+}

@@ -5,37 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Benchmark-Driven Capability Analysis &amp; SFT Data Generation | Yuna Park</title>
   <meta name="description" content="Industry experience in benchmark evaluation, agent training data generation and post-training validation.">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=20261224-1">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main navigation"><div class="nav-inner">
   <a class="nav-brand" href="../index.html#about">Yuna Park</a>
   <div class="nav-links"><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#publications">Publications</a></div>
 </div></nav>
-<main class="container project-page">
+<main class="container project-page case-study">
   <p class="back-link"><a href="../index.html#projects">&larr; All projects</a></p>
   <header class="project-page-header">
-    <p class="project-meta">Industry experience · Motif Technologies · 2026</p>
+    <p class="project-meta">Motif Technologies · AI Research Engineer · Sep–Nov 2026</p>
     <h1>Benchmark-Driven Capability Analysis &amp; SFT Data Generation</h1>
-    <p class="page-lead">Connecting benchmark evaluation with training data generation and empirical validation for terminal-based agents.</p>
+    <p class="page-lead">I used task-level results across models to select terminal skills for training. Supervised fine-tuning on synthetic tasks improved performance on Terminal-Bench 2.1.</p>
     <div class="project-tags"><span>LLM Evaluation</span><span>Agent Harnesses</span><span>Docker</span><span>Synthetic Data</span><span>SFT</span></div>
   </header>
-  <section><h2>Overview</h2><p>The goal was to identify model capability gaps through benchmark evaluation and develop training data intended to improve performance on target tasks.</p>
-    <figure class="pipeline-figure"><div class="pipeline-grid">
+  <section id="background">
+    <h2>Background</h2>
+    <div class="case-copy">
+      <p>Terminal agents must choose commands, inspect their effects and finish a task within a limited number of turns. A failed run can mean the agent submitted an incorrect solution or never submitted one.</p>
+    </div>
+  </section>
+  <section id="problem">
+    <h2>Problem</h2>
+    <div class="case-copy">
+      <p>Which skills should a model with a low initial success rate learn first, and how can we check that training helps it solve new tasks without losing earlier successes?</p>
+    </div>
+  </section>
+  <section id="method">
+    <h2>Method</h2>
+    <div class="case-copy">
+      <ul class="project-contributions">
+        <li><strong>Choose task types.</strong> I compared item-level outcomes across models on Terminal-Bench 2.1 and 4.0. I prioritized task types that several models solved, using agreement as a rough measure of difficulty.</li>
+        <li><strong>Build training examples.</strong> Using a shared pipeline, I generated new tasks with Docker environments, reference solutions and automated checks. In a separate workflow, I regenerated solution trajectories for public tasks.</li>
+        <li><strong>Check training quality.</strong> I reviewed samples, compared trajectory lengths across teacher models and aligned chat templates with the agent harness.</li>
+        <li><strong>Evaluate the change.</strong> I fine-tuned a base model on synthetic data alone. I used version 2.1 for the before-and-after comparison because the baseline on 4.0 was too low to reveal small gains.</li>
+      </ul>
+      <figure class="pipeline-figure"><div class="pipeline-grid">
       <div><span>01</span><strong>Evaluation</strong><small>Benchmark execution &amp; capability analysis</small></div>
       <div><span>02</span><strong>Data Generation</strong><small>Tasks, environments &amp; trajectories</small></div>
       <div><span>03</span><strong>Compatibility</strong><small>Agent harness &amp; chat template alignment</small></div>
       <div><span>04</span><strong>Validation</strong><small>SFT &amp; downstream evaluation</small></div>
-    </div><figcaption>Conceptual overview of the work, not an internal system diagram.</figcaption></figure>
+    </div><figcaption>From benchmark analysis to a separate SFT validation run.</figcaption></figure>
+    </div>
   </section>
-  <section><h2>My Contributions</h2>
-    <div class="contribution-block"><h3>Evaluation Pipeline Engineering</h3><p>Integrated official benchmark implementations into a shared evaluation framework and implemented standardized execution pipelines. Performed LLM-assisted analysis of successful and unsuccessful solutions to identify capability gaps.</p></div>
-    <div class="contribution-block"><h3>Task &amp; Trajectory Generation</h3><p>Used repeated benchmark runs to estimate empirical task difficulty and inform task generation. Generated instructions and Docker-based environments, and regenerated solution trajectories for existing public datasets.</p></div>
-    <div class="contribution-block"><h3>Experimental Comparison</h3><p>Compared candidate teacher models and reasoning-effort settings, examining differences in trajectory length to inform data generation.</p></div>
-    <div class="contribution-block"><h3>Training–Inference Compatibility</h3><p>Compared agent harnesses and resolved chat-template compatibility issues to align training data formatting with inference-time execution.</p></div>
-    <div class="contribution-block"><h3>SFT Validation</h3><p>Compared SFT experiments across base-model sizes, training epochs and teacher reasoning-effort settings. Observed improvements in target benchmark scores when assessing generated data.</p></div>
+  <section id="results">
+    <h2>Results</h2>
+    <div class="case-copy">
+      <ul class="project-contributions">
+        <li><strong>Terminal-Bench 2.1 performance improved</strong> after supervised fine-tuning (SFT). I reran newly solved tasks to check repeatability and checked whether previously solved tasks still passed.</li>
+        <li>Examining turn counts and submission rates revealed a recurring failure mode. Agents kept working until the turn limit without submitting a solution.</li>
+      </ul>
+    </div>
   </section>
-  <section><h2>Scope</h2><p>This page summarizes personal contributions at a high level. Proprietary implementations, internal model selections, experiment settings, data and numerical performance results are omitted.</p></section>
+  <section id="role">
+    <h2>Role</h2>
+    <div class="case-copy">
+      <ul class="project-contributions">
+        <li>I handled terminal task selection, data generation, quality checks and the SFT evaluation. I supplied the resulting data to the team that ran the combined training across domains.</li>
+        <li>I also proposed four criteria for reviewing benchmarks across projects: measurement validity, difficulty and saturation, discrimination between models, and usefulness for training decisions.</li>
+      </ul>
+    </div>
+  </section>
+  <nav class="project-actions" aria-label="More projects">
+    <a href="../index.html#projects">&larr; All projects</a>
+    <a href="patient-agent-simulation.html">Next: Patient simulation &rarr;</a>
+  </nav>
   <footer>© 2026 Yuna Park</footer>
 </main>
 </body>

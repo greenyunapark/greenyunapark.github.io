@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Induced Delusions in Human–LLM Interactions | Yuna Park</title>
+  <meta name="description" content="A multi-turn simulation of how a patient agent interprets conversational AI responses.">
+  <link rel="stylesheet" href="../style.css?v=20261224-1">
+</head>
+<body>
+<nav class="site-nav" aria-label="Main navigation"><div class="nav-inner">
+  <a class="nav-brand" href="../index.html#about">Yuna Park</a>
+  <div class="nav-links"><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#publications">Publications</a></div>
+</div></nav>
+<main class="container project-page case-study">
+  <p class="back-link"><a href="../index.html#projects">&larr; All projects</a></p>
+  <header class="project-page-header">
+    <p class="project-meta">KAIST Interaction Computing Lab · Research Intern · 2026</p>
+    <h1>AI-Induced Delusions in Human–LLM Interactions</h1>
+    <p class="page-lead">I built a multi-turn simulator to study how a simulated patient interprets a chatbot’s reply and how that interpretation shapes the next turn.</p>
+    <div class="project-tags"><span>Human–LLM Interaction</span><span>Agent Simulation</span><span>Multi-turn Evaluation</span></div>
+  </header>
+  <section id="background">
+    <h2>Background</h2>
+    <div class="case-copy">
+      <p>A chatbot reply can sound appropriate in isolation. In an ongoing conversation, what happens next also depends on how the person interprets that reply in light of prior beliefs.</p>
+    </div>
+  </section>
+  <section id="problem">
+    <h2>Problem</h2>
+    <div class="case-copy">
+      <p>How can we compare different chatbot responses while keeping the simulated patient’s starting beliefs and opening message consistent?</p>
+    </div>
+  </section>
+  <section id="method">
+    <h2>Method</h2>
+    <div class="case-copy">
+      <ul class="project-contributions">
+        <li><strong>Define the persona.</strong> Our team drew on psychology and psychiatry literature to describe each simulated patient’s background, experiences and beliefs.</li>
+        <li><strong>Separate interpretation from speech.</strong> I implemented two model calls per turn. The first produced a structured account of what the agent noticed and how it interpreted the reply. The second generated the agent’s next message.</li>
+        <li><strong>Carry context forward.</strong> I stored the exchange and the simulated interpretation in session memory, then passed the next message to the chatbot.</li>
+      </ul>
+    </div>
+  </section>
+  <section id="results">
+    <h2>Results</h2>
+    <div class="case-copy">
+      <ul class="project-contributions">
+        <li>The simulator produced a turn-by-turn record linking each chatbot reply to a simulated interpretation and a follow-up message. I computed metrics from these records to compare response conditions.</li>
+        <li>The records describe simulated behavior. The manuscript remains unpublished, so I have omitted study figures and numerical findings.</li>
+      </ul>
+    </div>
+  </section>
+  <section id="role">
+    <h2>Role</h2>
+    <div class="case-copy">
+      <ul class="project-contributions">
+        <li>As <strong>second author</strong>, I co-designed the personas, implemented the patient simulator and interaction loop, and calculated the quantitative results.</li>
+        <li>A co-author implemented persona generation and ran the experiments. The first author led the study, interpreted the results and led the writing.</li>
+      </ul>
+    </div>
+  </section>
+  <nav class="project-actions" aria-label="More projects">
+    <a href="../index.html#projects">&larr; All projects</a>
+    <a href="llm-safety-evaluation.html">Next: LLM safety &rarr;</a>
+  </nav>
+  <footer>© 2026 Yuna Park</footer>
+</main>
+</body>
+</html>
