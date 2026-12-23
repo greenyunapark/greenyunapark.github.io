@@ -1,0 +1,16 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://greenyunapark.github.io/</loc></url>
+  <url><loc>https://greenyunapark.github.io/blog/</loc></url>
+  {% assign notes = site.pages | where_exp: "p", "p.blog_post == true" %}
+  {% for note in notes %}
+  <url>
+    <loc>https://greenyunapark.github.io{{ note.url | relative_url | xml_escape }}</loc>
+    {% if note.date %}<lastmod>{{ note.published_at | default: note.date | date: "%Y-%m-%d" }}</lastmod>{% endif %}
+  </url>
+  {% endfor %}
+</urlset>
