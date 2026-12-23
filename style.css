@@ -245,9 +245,23 @@ h2::before {
 }
 
 .publication-venue {
-  color: var(--light-text);
-  font-size: 15px;
-  font-style: italic;
+  display: inline-flex;
+  align-items: center;
+
+  margin-top: 10px !important;
+  padding: 6px 12px;
+
+  border: 1px solid #d8d2c7;
+  border-radius: 999px;
+  background: #f7f4ec;
+
+  color: #5f584d;
+  font-size: 12px;
+  font-weight: 650;
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
 }
 
 .publication-links {
@@ -612,4 +626,13 @@ main [id] { scroll-margin-top: 90px; }
   .home-section .profile { margin-bottom: 30px; }
   .news-item { grid-template-columns: 1fr; gap: 1px; margin-bottom: 16px; }
   .news-date { font-size: 13.5px; }
+}
+
+/* Publication venue badge on mobile */
+@media (max-width: 650px) {
+  .publication-venue {
+    padding: 5px 10px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
 }
