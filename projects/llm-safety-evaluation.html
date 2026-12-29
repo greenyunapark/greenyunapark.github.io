@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Fragility of Jailbreak Robustness Across Operational States | Yuna Park</title>
-  <meta name="description" content="First-author research on context-dependent LLM safety evaluation.">
+  <meta name="description" content="With the model, request, and attack fixed, ordinary system prompts unrelated to safety can make jailbreaks substantially more or less likely to succeed.">
   <link rel="stylesheet" href="../style.css?v=20261224-1">
 </head>
 <body>
@@ -18,42 +18,41 @@
     <p class="project-meta">Yonsei University &amp; KIST · First author · Findings of EMNLP 2026</p>
     <h1>The Fragility of Jailbreak Robustness Across Operational States</h1>
     <p class="publication-authors"><strong>Yuna Park</strong>, Hwang Youn Kim, Yujin Kim, Won Woo Ro, Suhyun Kim, Jae-In Hwang</p>
-    <p class="page-lead">The same model can respond differently to the same attack when only the system prompt changes. I studied how much this affects safety scores across seven models.</p>
+    <p class="page-lead">Even when the model, user request, and jailbreak attack stayed the same, changing only an <strong>ordinary system prompt unrelated to safety</strong> could sharply increase or decrease the attack success rate. A single score under the default prompt can therefore overstate or understate a model’s vulnerability.</p>
     <div class="project-tags"><span>LLM Evaluation</span><span>AI Safety</span><span>Model Behavior</span><span>Representation Analysis</span></div>
     <div class="project-actions"><a href="https://aclanthology.org/2026.findings-emnlp.1840/" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://arxiv.org/abs/2608.30748" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://github.com/greenyunapark/jailbreak-fragility-across-states" target="_blank" rel="noopener noreferrer">Code &amp; Reproduction Guide</a></div>
   </header>
   <section id="background">
-    <h2>Background</h2>
+    <h2>Can an ordinary role change jailbreak robustness?</h2>
     <div class="case-copy">
-      <p>Safety benchmarks often evaluate a model under its default system prompt. In practice, people give the same model different roles, such as a tutor or an engineer.</p>
+      <p>A system prompt might ask a model to act as a tutor or an engineer. Neither role tells the model to change its safety behavior. I wanted to know whether a jailbreak evaluation under the default prompt would still hold after such a change.</p>
+      <p>We call the context established by the system prompt an <em>operational state</em>. To isolate its effect, we kept the exact same attack and user request for each model across states.</p>
     </div>
   </section>
   <section id="problem">
-    <h2>Problem</h2>
+    <h2>Same attack, different outcomes</h2>
     <div class="case-copy">
-      <p>How well does a default safety score describe the model when a user changes its role?</p>
+      <p>For one model and attack, the attack success rate (ASR) rose from <strong>2% under the default prompt to 58%</strong> under a personality prompt. Across model–attack pairs, both the size and direction of the change varied.</p>
       <figure class="research-figure">
-      <img src="https://raw.githubusercontent.com/greenyunapark/jailbreak-fragility-across-states/main/intro_figure.png" alt="Illustration of robustness shifts across operational states" loading="lazy">
-      <figcaption>The model, request and attack stay fixed. Only the system prompt changes.</figcaption>
-    </figure>
-    </div>
-  </section>
-  <section id="method">
-    <h2>Method</h2>
-    <div class="case-copy">
-      <ul class="project-contributions">
-        <li>Compared <strong>seven aligned models</strong> and <strong>three attack methods</strong> under the default prompt and five prompts based on the Big Five personality traits.</li>
-        <li>Tested paraphrases to separate the effect of wording from the role itself, then evaluated 15 publicly shared role prompts.</li>
-        <li>Measured changes in attack success rate and examined how they related to refusal signals in the models’ hidden representations.</li>
-      </ul>
+        <img src="https://raw.githubusercontent.com/greenyunapark/jailbreak-fragility-across-states/main/intro_figure.png" alt="The same model receives the same request and attack under different system prompts." loading="lazy">
+        <figcaption>Only the system context changes. The attack itself stays fixed.</figcaption>
+      </figure>
     </div>
   </section>
   <section id="results">
-    <h2>Results</h2>
+    <h2>What happens with real user prompts?</h2>
+    <div class="case-copy">
+      <p>We repeated the comparison with 15 role prompts shared publicly by users. Across the conditions we tested, ASR changes ranged from <strong>10 percentage points below</strong> the default to <strong>50 points above</strong> it.</p>
+      <p>The default ASR tells us how often an attack succeeds in one state. To show how stable that result is across states, we proposed the State Sensitivity Indicator (SSI). A model can have a consistently high attack success rate, so stability alone does not imply safety.</p>
+    </div>
+  </section>
+  <section id="method">
+    <h2>How we tested the effect of context</h2>
     <div class="case-copy">
       <ul class="project-contributions">
-        <li>Across the user-shared prompts we tested, attack success rates ranged from <strong>10 percentage points below</strong> the default to <strong>50 points above</strong> it. A default score could therefore overstate or understate risk.</li>
-        <li>A refusal-related direction in the hidden representations predicted changes in robustness. This association does not establish a causal mechanism.</li>
+        <li>We evaluated seven aligned language models with three existing attacks (PAIR, LAA, and AutoDAN). For each pairing, we compared the default state with five controlled states based on the Big Five personality traits.</li>
+        <li>We paraphrased the personality prompts to test whether the results depended on the exact wording. The Big Five gave us a controlled way to vary context before testing user-shared prompts.</li>
+        <li>We also examined refusal-related signals in the model’s hidden representations. In one model–attack setting, the mean projection onto a refusal-related direction correlated with ASR across states (<i>r</i> = 0.94). This association does not establish causality.</li>
       </ul>
     </div>
   </section>
